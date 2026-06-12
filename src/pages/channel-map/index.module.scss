@@ -1,0 +1,317 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  height: 100vh;
+  background: $color-bg-page;
+  display: flex;
+  flex-direction: column;
+}
+
+.mapContainer {
+  flex: 1;
+  position: relative;
+  background: linear-gradient(180deg, #87CEEB 0%, #E0F6FF 50%, #B8E0F5 100%);
+  overflow: hidden;
+}
+
+.mapBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.waterArea {
+  position: absolute;
+  background: linear-gradient(180deg, #5DADE2 0%, #3498DB 100%);
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+.waterArea1 {
+  width: 600rpx;
+  height: 600rpx;
+  top: -200rpx;
+  left: -100rpx;
+}
+
+.waterArea2 {
+  width: 800rpx;
+  height: 800rpx;
+  bottom: -300rpx;
+  right: -200rpx;
+}
+
+.channelLine {
+  position: absolute;
+  height: 8rpx;
+  background: linear-gradient(90deg, #1E4D8C, #2D6CB8, #1E4D8C);
+  border-radius: 4rpx;
+  opacity: 0.8;
+}
+
+.channelLine1 {
+  width: 100%;
+  top: 30%;
+  transform: rotate(-5deg);
+}
+
+.channelLine2 {
+  width: 100%;
+  top: 55%;
+  transform: rotate(3deg);
+}
+
+.landArea {
+  position: absolute;
+  background: linear-gradient(180deg, #D5F5E3 0%, #ABEBC6 100%);
+  border-radius: 40rpx 40rpx 0 0;
+}
+
+.land1 {
+  width: 40%;
+  height: 35%;
+  top: 0;
+  left: 0;
+}
+
+.land2 {
+  width: 35%;
+  height: 40%;
+  top: 0;
+  right: 0;
+  border-radius: 0 0 0 40rpx;
+}
+
+.land3 {
+  width: 100%;
+  height: 25%;
+  bottom: 0;
+  left: 0;
+  border-radius: 40rpx 40rpx 0 0;
+}
+
+.berthMarker {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.berthIcon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: $radius-lg;
+  background: $color-primary-gradient;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-text-white;
+  font-size: 36rpx;
+  box-shadow: $shadow-float;
+}
+
+.berthLabel {
+  margin-top: $spacing-xs;
+  padding: 4rpx $spacing-sm;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: $radius-sm;
+  font-size: $font-size-xs;
+  color: $color-text-primary;
+  white-space: nowrap;
+  box-shadow: $shadow-card;
+}
+
+.shipMarker {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  z-index: 15;
+}
+
+.shipIcon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: $radius-round;
+  background: linear-gradient(135deg, #F39C12 0%, #E67E22 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-text-white;
+  font-size: 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(243, 156, 18, 0.4);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.shipLabel {
+  margin-top: $spacing-xs;
+  padding: 4rpx $spacing-sm;
+  background: rgba(243, 156, 18, 0.9);
+  color: $color-text-white;
+  border-radius: $radius-sm;
+  font-size: $font-size-xs;
+  white-space: nowrap;
+}
+
+.alertBox {
+  position: absolute;
+  top: $spacing-lg;
+  left: $page-padding;
+  right: $page-padding;
+  background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+  border: 2rpx solid #FF9800;
+  border-radius: $radius-lg;
+  padding: $spacing-md $spacing-lg;
+  z-index: 20;
+}
+
+.alertHeader {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-xs;
+}
+
+.alertIcon {
+  font-size: 36rpx;
+}
+
+.alertTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: #E65100;
+}
+
+.alertContent {
+  font-size: $font-size-sm;
+  color: #E65100;
+  line-height: 1.5;
+}
+
+.legend {
+  position: absolute;
+  bottom: 180rpx;
+  right: $page-padding;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  box-shadow: $shadow-float;
+  z-index: 20;
+}
+
+.legendTitle {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-sm;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-xs;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.legendDot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: $radius-round;
+}
+
+.legendDotBlue {
+  background: $color-primary;
+}
+
+.legendDotOrange {
+  background: #F39C12;
+}
+
+.legendDotGreen {
+  background: $color-success;
+}
+
+.legendLabel {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.bottomPanel {
+  background: $color-bg-card;
+  border-radius: $radius-xl $radius-xl 0 0;
+  padding: $spacing-lg $page-padding;
+  padding-bottom: $spacing-xl;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.panelTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.taskMiniCard {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  background: $color-bg-page;
+  border-radius: $radius-lg;
+  margin-bottom: $spacing-sm;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.taskMiniLeft {
+  width: 8rpx;
+  height: 80rpx;
+  border-radius: 4rpx;
+  background: $color-primary;
+}
+
+.taskMiniContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.taskMiniNo {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.taskMiniDesc {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  @include text-ellipsis;
+}
+
+.taskMiniStatus {
+  font-size: $font-size-xs;
+  padding: 4rpx $spacing-sm;
+  border-radius: $radius-sm;
+  background: rgba(52, 152, 219, 0.1);
+  color: #3498DB;
+}
